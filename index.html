@@ -1,0 +1,506 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1-800-VINTAGE</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e7;color:#29241f;font:15px system-ui}header{background:#29241f;color:#f4f0e7;padding:24px max(20px,calc((100% - 1100px)/2));}h1{font: bold 34px Georgia;margin:0}small{letter-spacing:2px}main{max-width:1100px;margin:auto;padding:20px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}button,input,textarea,select{font:inherit}button{background:#742f36;color:white;border:0;border-radius:5px;padding:10px 15px;cursor:pointer}button.alt{background:#e4ded1;color:#29241f}section,.card{background:#fffdf7;border:1px solid #d9d1c3;border-radius:8px;padding:18px;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.stat{font:bold 30px Georgia}label{display:block;font-size:12px;font-weight:bold;margin:8px 0 4px}input,textarea,select{width:100%;padding:9px;border:1px solid #bcb3a4;border-radius:4px;background:white}input[type=checkbox]{width:auto}textarea{min-height:80px}h2,h3{font-family:Georgia;margin-top:0}.hidden{display:none}.photos{display:flex;gap:8px;flex-wrap:wrap}.photos img{width:100px;height:100px;object-fit:cover}.muted{color:#756d62;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}td img{width:48px;height:48px;object-fit:cover}.scroll{overflow:auto}#notice{min-height:24px;color:#742f36}a{color:#742f36} @media(max-width:600px){main{padding:12px}header{padding:18px}h1{font-size:28px}}
+body{background:#f5f5f5;color:#151515}header{background:#151515;padding:18px}h1,h2,h3,.stat{font-family:system-ui}h1{font-size:23px}header small{display:none}main{max-width:650px;padding:12px 12px 100px}nav{position:fixed;bottom:0;left:0;right:0;background:#151515;z-index:10;padding:10px 8px calc(10px + env(safe-area-inset-bottom));justify-content:space-around;margin:0}nav button{background:transparent;padding:10px 6px}button{background:#151515;border-radius:12px}section,.card{border:1px solid #ddd;border-radius:20px;background:white}input,textarea,select{border:1px solid #ddd;border-radius:10px;font-size:16px}a{color:#151515}.camera{background:#151515;color:white;border-radius:20px;padding:28px 15px;text-align:center}.camera h2{margin-top:20px}.shutter{width:76px;height:76px;border:7px solid #666;border-radius:50%;background:white;margin:32px auto 16px;cursor:pointer}.gallery{font-size:16px;cursor:pointer;text-decoration:underline;margin-bottom:20px}.camera button{background:white;color:#111;width:100%;margin-top:16px}.photos{overflow:auto;flex-wrap:nowrap}.photos img{border-radius:10px}.photos button{font-size:12px}.photos div{flex-shrink:0}#prices{background:#151515;color:white;padding:20px;border-radius:16px;margin:16px 0}#price{font-size:32px;font-weight:bold}#market{padding:12px 0}summary{font-weight:bold;padding:16px 0;cursor:pointer}#publish{width:100%;font-size:18px}#notice{color:#333} 
+body{background:#f4f4f5;color:#111}header{display:none}main{padding:0 0 90px;max-width:650px}#notice{padding:0 16px;min-height:0}#notice:empty{display:none}#scanSection{padding:0;border:0;margin:0;background:#080808;border-radius:0}#editTitle{display:none}.camera{border-radius:0;min-height:45vh;padding:24px 20px 18px}.camera h2{font-size:19px;margin:45px 0 10px}.camera p{color:#aaa}.shutter{display:block;width:84px;height:84px;margin:28px auto 16px}.camera .gallery{display:inline-block;color:white}.camera #ai{max-width:360px;font-weight:700}.camera .photos{justify-content:center}#scanList{border:0;border-radius:28px 28px 0 0;margin:-8px 0 0;position:relative;padding:20px 16px}#scanList:before{content:'';display:block;width:44px;height:5px;background:#ddd;border-radius:9px;margin:0 auto 14px}.scanCard{border:1px solid #ddd;border-radius:18px;padding:14px;margin:12px 0}.scanTop{display:flex;gap:14px;align-items:center}.scanTop img{width:84px;height:84px;object-fit:cover;border-radius:12px}.scanTop strong{display:block;margin:7px 0}.scanCard .actions button:first-child{flex:1}.scanState{font-size:13px;color:#666}.scanState.ready{color:#16733b}#detailSection{border:0;border-radius:0;padding:16px;background:#f4f4f5}#detailPhotos{margin:16px 0;scroll-snap-type:x mandatory}#detailPhotos img{width:72%;height:auto;aspect-ratio:1;object-fit:cover;flex-shrink:0;scroll-snap-align:start;border-radius:14px}#detailTitle{font-size:27px;line-height:1.15}#prices{padding:22px}#price{background:transparent;color:white;border:0;padding:0;font-size:54px;max-width:100%}#prices label{color:#bbb;font-size:15px}#traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#traits div{padding:12px;border-radius:14px;background:#e8e8eb;overflow-wrap:anywhere}#traits small{letter-spacing:0;color:#555}#traits b{display:block;margin-top:8px}#market details{background:white;border-radius:14px;padding:0 14px;margin:10px 0}#drafts{padding:0 12px}#publish{position:sticky;bottom:75px;z-index:9}#scanCount{color:#888}#dashboard,#catalog,#settings{padding:16px}button:disabled{opacity:.5}nav{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+
+:root{color-scheme:dark}body,main,#dashboard,#catalog,#settings,#detailSection,#scanSection,.camera{background:#000;color:#f5f5f7}section,.card,#scanList,.scanCard,#prices{background:#1c1c1e;color:#f5f5f7;border-color:#333}input,textarea,select{background:#29292b;color:#fff;border-color:#444}button{background:#f5f5f7;color:#111}button.alt{background:#333;color:#fff}nav{background:#151515;border-top:1px solid #333}nav button{color:#fff}a,#notice{color:#ddd}.muted,.scanState{color:#aaa}.scanState.ready{color:#6cdb94}td,th{border-color:#333}#stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;gap:10px}#stats .card{margin:0;padding:14px;min-width:0}#stats .card:first-child{grid-column:1/-1}#stats .stat{font-size:clamp(20px,5vw,32px);overflow-wrap:anywhere}#dashboard section{margin-top:12px}#salePanel button{margin-top:10px}#traits>*{color:#111}#researchHint{text-align:left}progress{accent-color:#fff}
+
+/* 5.3: consistently readable dark surfaces and a live viewfinder. */
+:root{--surface:#1c1c1e;--surface2:#29292b;--fg:#f5f5f7;--muted:#bcbcc2;--line:#48484a}
+#market details,#result details,#traits div{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:10px 0;overflow-wrap:anywhere}
+#traits div{padding:12px;margin:0}#traits small{color:var(--muted)}#traits b,#traits>*{color:var(--fg)}
+#market details p,#market details a,#result details p{color:var(--fg);line-height:1.5}#market details p{margin:8px 0 14px}
+#market summary,#result summary{color:var(--fg)}#market details a{color:#9ecbff;text-decoration:underline}#market .muted{color:var(--muted)}
+#market .marketGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.marketTile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.marketTile strong{display:block;margin:6px 0;font-size:clamp(18px,5vw,25px)}.marketTile button{margin-top:8px;font-size:13px}
+#priceTiers{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#priceTiers button{padding:12px 6px;background:#29292b;color:#f5f5f7;border:1px solid #555;border-radius:12px;text-align:left;min-width:0}
+#priceTiers button strong{display:block;font-size:clamp(15px,4.5vw,22px);margin:4px 0;overflow-wrap:anywhere}
+#priceTiers button span{display:block;font-size:11px;color:#c8c8cc}
+#priceTiers button[aria-pressed="true"]{background:#f5f5f7;color:#111;border-color:#fff}
+#priceTiers button[aria-pressed="true"] span{color:#444}
+#priceBasis{font-size:13px;color:var(--muted);margin:0;grid-column:1/-1}
+.camera{padding:16px 14px 24px}.camera h2{margin:0;text-align:left}.camera p{color:var(--muted);margin:5px 0 12px;font-size:14px;text-align:left}
+.viewfinder{position:relative;width:100%;aspect-ratio:var(--camera-ratio,3/4);max-height:72vh;max-height:72dvh;background:#111;border:1px solid #38383a;border-radius:18px;overflow:hidden;display:grid;place-items:center}
+#liveVideo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+/* Viewfinder-only rule-of-thirds guide; never drawn onto the photo canvas. */
+.cameraGrid{display:none;position:absolute;inset:0;z-index:1;pointer-events:none}
+#cameraPlaceholder.hidden + .cameraGrid{display:block}
+.cameraGrid span{position:absolute;background:rgba(255,255,255,.32);box-shadow:0 0 1px rgba(0,0,0,.25)}
+.cameraGrid span:nth-child(1),.cameraGrid span:nth-child(2){top:0;bottom:0;width:1px}
+.cameraGrid span:nth-child(1){left:33.333333%}.cameraGrid span:nth-child(2){left:66.666667%}
+.cameraGrid span:nth-child(3),.cameraGrid span:nth-child(4){left:0;right:0;height:1px}
+.cameraGrid span:nth-child(3){top:33.333333%}.cameraGrid span:nth-child(4){top:66.666667%}
+
+#cameraPlaceholder{position:relative;z-index:1;color:#ddd;max-width:90%;padding:20px}#cameraPlaceholder p{text-align:center}
+#cameraStart{width:auto;margin:0;padding:9px 16px}
+#cameraCounter{position:absolute;right:10px;top:10px;background:#000b;color:#fff;border-radius:20px;padding:7px 10px;font-size:13px;z-index:2}
+.captureControls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.camera .shutter{flex:0 0 70px;width:70px;height:70px;border:5px solid #aaa;box-shadow:inset 0 0 0 3px #161616;background:#fff;margin:0;padding:0}
+.camera .fallback{display:flex;align-items:center;justify-content:center;width:115px;min-height:44px;padding:8px 3px;margin:0;color:white;font-size:13px;text-decoration:none;cursor:pointer}
+.camera .photos{justify-content:flex-start;padding:4px 0 10px;gap:10px}.captureThumb{width:100px}.captureThumb img{width:100px;height:100px}.captureThumb .thumbActions{display:flex;gap:3px}.camera .thumbActions button{background:#29292b;color:#fff;width:32px;margin:0;padding:7px 0;font-size:14px}.camera #ai{max-width:none}
+#reviewBox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;color:var(--fg)}#reviewBox p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#drafts section{margin:14px 0}#drafts textarea{min-height:170px}#drafts .actions button{flex:1;min-width:90px}
+#result #channels{margin:12px 0}#result .actions{margin:12px 0}#publish{position:static}
+#result details input,#result details textarea{margin-bottom:10px}#salePanel{margin-top:16px}
+nav button[aria-current="page"]{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:375px){.camera .fallback{width:85px}.captureControls{gap:5px}#traits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#market .blendedTile{grid-column:1/-1;border-color:#777}.blendedTile strong{font-size:clamp(24px,7vw,34px)}
+#salesSection #salePanel{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+#salePanel summary{cursor:pointer;padding:12px 0;font-weight:600}#saleForm{margin-top:12px}#saleForm input,#saleForm select,#saleItem{width:100%;box-sizing:border-box}
+#saleHistory .saleRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}#saleHistory .saleRow div{min-width:0;overflow-wrap:anywhere}
+#saleHistory button{flex-shrink:0}#saleHistory .muted{margin-top:4px}
+#sellThrough{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:14px;padding:12px}
+#sellThrough .sellRate{font-size:30px;line-height:1.15;display:block;margin:5px 0 8px}
+#sellThrough .sellCounts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}
+#sellThrough .sellTrack{height:6px;background:#444;border-radius:10px;overflow:hidden;margin:8px 0}
+#sellThrough .sellTrack span{display:block;height:100%;background:#6cdb94;border-radius:10px}
+#sellThrough .muted{line-height:1.4;overflow-wrap:anywhere}
+
+#trending{background:#000;color:#f5f5f7}#trending .trendPanel{padding:16px;margin:12px 0;border-radius:18px}#trending h2{margin:0 0 10px}
+.trendHeader{display:flex;align-items:center;justify-content:space-between;gap:8px}.trendHeader button{width:auto;margin:0;padding:8px 12px}
+.trendRow{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #38383a;padding:13px 0}.trendName{min-width:0;flex:1;overflow-wrap:anywhere}.trendValue{font-variant-numeric:tabular-nums;white-space:nowrap}.trendRow .muted{margin-top:4px;line-height:1.35;font-size:12px}
+.heatBadge{font-size:12px;font-weight:600;display:inline-block;width:fit-content;margin:3px 4px 5px 0;padding:4px 8px;border:1px solid #555;border-radius:20px;color:#ccc;background:#29292b}
+.heatBadge.hot{color:#ffbf91;border-color:#8e5136;background:#3a2520}.heatBadge.steady{color:#f2d376;border-color:#786732;background:#39321e}.heatBadge.slow{color:#b2d2a0;border-color:#53694a;background:#283625}.heatBadge.cold{color:#a9cfff;border-color:#49637d;background:#243343}
+nav{flex-wrap:nowrap;gap:0;padding-left:3px;padding-right:3px}nav button{flex:1;min-width:0;padding:10px 2px;font-size:clamp(11px,3.05vw,15px);white-space:nowrap}
+
+.valueBadge{display:inline-block;font-size:12px;font-weight:600;padding:4px 8px;margin:3px 4px 5px 0;border:1px solid #5c6c59;border-radius:20px;background:#253228;color:#b9e3ba;white-space:nowrap;font-variant-numeric:tabular-nums}
+.valueBadge.valueUnknown{border-color:#555;background:#29292b;color:#aaa}
+#valueCard{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--fg)}
+.valueCardTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.valueCardSigns{font-size:20px;color:#b9e3ba;letter-spacing:1px}
+#askingComparison{font-size:12px;line-height:1.4;margin:6px 0 0}#askingComparison:empty{display:none}
+
+.knowledgePanel{margin:12px 0;background:#1c1c1e;border:1px solid #3e3e40;padding:12px;border-radius:16px;color:#f5f5f7}
+.knowledgePanel summary{font-weight:600;cursor:pointer;color:#f5f5f7}.knowledgePanel label{margin-top:10px}.knowledgePanel .knowledgeCheck{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0}.knowledgeCheck input[type=checkbox]{width:auto;margin:0;flex:0 0 auto}
+.knowledgeRow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #444;padding:12px 0}.knowledgeRow div{min-width:0;overflow-wrap:anywhere}.knowledgeRow button{width:auto;flex-shrink:0}.knowledgePanel #knowledgeGuide details{margin-top:12px;padding:10px;background:#29292b;color:#f5f5f7}
+</style><header><h1>1-800-VINTAGE</h1><small>RESELLER OPERATING SYSTEM</small></header><main><nav><button data-tab="dashboard">Stats</button><button data-tab="editor">Camera</button><button data-tab="catalog">Inventory</button><button data-tab="trending">Trending</button><button data-tab="settings">Settings</button></nav><div id="notice" role="status"></div><div id="dashboard"><h2>Stats</h2><select id="period"><option value="month">This month</option><option value="week">This week</option><option value="year">This year</option><option value="all">All time</option></select><div class="grid" id="stats"></div><section><h2>Revenue by platform</h2><div id="platformStats"></div></section><section><h2>Production goal</h2><label>Daily target</label><input id="dailyGoal" type="number" min="1" max="10000"><label>Working days per week</label><input id="workDays" type="number" min="1" max="7"><button id="saveGoals">Save goals</button><p id="weeklyGoal"></p><progress id="progress" max="2000" value="0" style="width:100%"></progress><p id="progressText"></p></section><section id="salesSection"><h2>Sales</h2><p class="muted">Marketplace sales sync is not connected yet. Actual sales can be recorded here until accounts are connected.</p><div id="saleHistory"></div><details id="salePanel"><summary>Manually record or correct a sale</summary><label for="saleItem">Inventory item</label><select id="saleItem"><option value="">Choose an item</option></select><div id="saleForm" class="hidden"><label>Marketplace</label><select id="salePlatform"></select><label>Sale date</label><input type="date" id="saleDate"><label>Gross proceeds (including buyer-paid shipping)</label><input type="number" min="0" step="0.01" id="saleGross"><label>Fees</label><input type="number" min="0" step="0.01" id="saleFees"><label>Shipping paid</label><input type="number" min="0" step="0.01" id="saleShipping"><label>Refunds</label><input type="number" min="0" step="0.01" id="saleRefunds"><button id="recordSale">Save sale</button><button class="alt" id="removeSale">Remove sale record</button></div></details></section></div><div id="editor" class="hidden"><section id="scanSection"><h2 id="editTitle">New inventory item</h2><div class="camera"><h2>Photograph your item</h2><p>Front, back, tags, hardware and any flaws.</p><div class="viewfinder"><video id="liveVideo" autoplay muted playsinline></video><div id="cameraPlaceholder"><p id="cameraMessage">Starting camera…</p><button id="cameraStart" type="button">Enable camera</button></div><div class="cameraGrid" aria-hidden="true"><span></span><span></span><span></span><span></span></div><span id="cameraCounter">0 / 8</span></div><div class="captureControls"><label class="fallback" for="files">Photo library</label><button class="shutter" id="takePhoto" type="button" aria-label="Take photo"></button><label class="fallback" for="capture">Native camera</label></div><input id="capture" type="file" accept="image/*" capture="environment" hidden><input id="files" type="file" accept="image/*" multiple hidden><div class="photos" id="photos"></div><p id="captureNotice" role="status"></p><label for="captureBrand">Known maker / brand (optional)</label><input id="captureBrand" maxlength="120" placeholder="Exact brand if known"><label for="researchHint">Research keywords (optional)</label><textarea id="researchHint" maxlength="500" placeholder="Brand, model, era, maker, factory code"></textarea><button id="ai" disabled>Analyze photos</button></div></section><section id="scanList"><h2>Scans <span id="scanCount"></span></h2><div id="scanRows"></div></section><section id="detailSection" class="hidden"><button class="alt" id="backScan">← Scans</button><div id="detailPhotos" class="photos"></div><h2 id="detailTitle"></h2><div id="result" class="hidden"><div class="grid" id="prices"></div><div id="traits"></div><div id="reviewBox" class="hidden"></div><details id="teachPanel" class="knowledgePanel">
+ <summary>Correct identification &amp; teach the app</summary>
+ <p class="muted">Correct the current item and optionally save the visual clues for future scans. Your examples are reminders, not proof for similar items.</p>
+ <label for="teachBrand">Maker (optional)</label><input id="teachBrand" maxlength="120" placeholder="Maker as shown on label">
+ <label for="teachType">Confirmed design / garment type (optional)</label><input id="teachType" maxlength="120" placeholder="e.g. Chore coat, shawl-collar cardigan">
+ <label for="teachModel">Confirmed exact model / code (optional)</label><input id="teachModel" maxlength="120" placeholder="Only when verified">
+ <label for="teachMaterial">Confirmed fiber / composition (optional)</label><input id="teachMaterial" maxlength="180" placeholder="e.g. 60% mohair, 40% nylon — if verified">
+ <label for="teachClues">How you identified it</label><textarea id="teachClues" maxlength="400" placeholder="e.g. four patch pockets and button front; or fuzzy knit with a readable mohair label"></textarea>
+ <label class="knowledgeCheck"><input id="rememberStyle" type="checkbox" checked> Remember this example for future scans</label>
+ <label class="knowledgeCheck"><input id="teachTitles" type="checkbox" checked> Regenerate marketplace draft titles (keep descriptions)</label>
+ <button id="teachItem" type="button">Apply correction &amp; reanalyze</button>
+ <p class="muted" id="teachStatus" role="status"></p>
+</details>
+<details><summary>Edit item details</summary><div class="grid" id="fields"></div><label>Measurements</label><textarea id="measure"></textarea><label>Details and flaws</label><textarea id="details"></textarea><label>Keywords (comma separated)</label><input id="keywords"></details><div id="channels"></div><div class="actions"><button id="generate">Generate drafts</button><button id="save">Save item</button><button id="publish">Review &amp; publish</button><button class="alt" id="reset">Back to camera</button></div><div id="drafts"></div><div id="market"></div><label for="brandOverride">Correct maker / brand (optional)</label><input id="brandOverride" maxlength="120" placeholder="Exact brand as shown on label"><label for="refineHint">Refine research keywords</label><textarea id="refineHint" maxlength="500"></textarea><button id="reanalyze">Reanalyze saved photos</button></div></section></div><div id="catalog" class="hidden"><section><h2>Inventory</h2><input id="search" placeholder="Search SKU, brand, item"><div class="actions"><button id="csv">Export CSV</button><button id="backup">Export full backup</button></div><div class="scroll"><table><thead><tr><th>Item</th><th>SKU</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section></div><div id="trending" class="hidden">
+ <h2>Trending</h2>
+ <section class="trendPanel">
+  <div class="trendHeader"><h2>eBay search trends</h2><button id="refreshTrends" type="button" class="alt">Refresh</button></div>
+  <p class="muted">Categories attracting more searches than usual. Search growth is not sales volume.</p>
+  <label for="trendFilter">Filter categories</label><input id="trendFilter" placeholder="Clothing, jackets, antiques…">
+  <p id="trendStatus" class="muted" role="status">Open Trending to load current categories.</p><div id="trendRows"></div>
+ </section>
+ <section class="trendPanel">
+  <h2>eBay sales watchlist</h2><p class="muted">Compare 30-day units sold for up to five keywords. Results rank only your selected searches; broad searches may overlap.</p>
+  <label for="watchQueries">One search per line</label><textarea id="watchQueries" rows="5" maxlength="604">Carhartt Detroit jacket
+Vintage Levi's 501
+Vintage leather jacket
+Vintage graphic T-shirt
+Vintage silver jewelry</textarea>
+  <button id="refreshWatch" type="button">Research sales watchlist</button>
+  <p class="muted">Uses up to five CompsAPI requests, with results cached for six hours.</p><p id="watchStatus" class="muted" role="status"></p><div id="watchRows"></div>
+ </section>
+ <section class="trendPanel">
+  <div class="trendHeader"><h2>Depop trend report</h2></div><p class="muted">Published December 2026 · 2027 outlook · Reported search growth, not live sales.</p>
+  <div id="depopTrendRows"></div><p><a href="https://news.depop.com/company-news/finding-style-in-the-unexpected-depop-launches-its-annual-trend-report-the-un-found-self/" target="_blank" rel="noopener noreferrer">Read Depop’s original trend report</a></p><p class="muted">Live Depop search and sales counts are not connected. Report entries are a dated snapshot and must not be interpreted as today's rankings.</p>
+ </section>
+ <section class="trendPanel"><h2>Item value guide</h2><div id="valueLegend"></div><p class="muted">Dollar signs classify the suggested market reference in USD, not your manually chosen asking price. AI-only estimates are marked separately. A higher rating is not a guarantee of authenticity, accuracy, or sale speed.</p></section><section class="trendPanel"><h2>Item demand guide</h2><div id="heatLegend"></div><p class="muted">Heuristic based on the recent eBay keyword completed-listing sell-through rate, shown only with at least 20 completed listings and clean comparable samples. Not a predicted time to sell. Asking price, condition and season matter.</p></section>
+</div>
+<div id="settings" class="hidden"><section class="knowledgePanel">
+ <h2>Clothing knowledge</h2><p class="muted">Built-in garment and fabric references, plus your own confirmed examples. Saved examples stay in this browser; export them before changing devices.</p>
+ <div class="actions"><button class="alt" id="loadKnowledge" type="button">Browse reference guide</button><button class="alt" id="exportKnowledge" type="button">Export learning backup</button></div>
+ <label for="importKnowledge">Import learning backup</label><input type="file" id="importKnowledge" accept="application/json">
+ <p id="knowledgeStatus" class="muted" role="status"></p><div id="learnedRows"></div><div id="knowledgeGuide"></div>
+</section>
+<section><h2>Connections</h2><p>Marketplace publishing and sale synchronization are not connected in this release. Open seller dashboards, copy approved drafts, and record listing URLs. When sold, remove the item from other marketplaces and mark each channel removed.</p><p>AI analysis requires the included local server and an OpenAI API key configured on that server. No key is stored in the browser.</p><p id="serverStatus"></p><h3>Restore inventory backup</h3><input type="file" id="restore" accept="application/json"><p class="muted">Inventory is stored in this browser using IndexedDB. Export backups regularly. No cloud synchronization or account login is included.</p></section></div></main><script>
+const $=x=>document.getElementById(x), platforms=['eBay','Depop','Etsy','Grailed','Poshmark','Mercari'], urls=['https://www.ebay.com/sl/sell','https://www.depop.com/products/create/','https://www.etsy.com/your/shops/me/tools/listings','https://www.grailed.com/sell','https://poshmark.com/create-listing','https://www.mercari.com/sell/'];const fields={brand:'Brand',type:'Garment / item design',model:'Exact model / style code',era:'Era (estimated if uncertain)',size:'Size',color:'Color',material:'Material',origin:'Country of manufacture',condition:'Condition',sku:'SKU (automatic if blank)',location:'Storage location'};const prices={price:['Listing price (USD)','']};let db,items=[],photos=[],capturePhotos=[],drafts={},editing=null,links={},states={},cameraStream=null,cameraPending=false,cameraEpoch=0,importing=false,submitting=false;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>n==null?'Review price':Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});const note=s=>$('notice').textContent=s;const profit=d=>d.price*(1-d.fee/100)-d.cost-d.expense;const keys=[...Object.keys(fields),...Object.keys(prices),'measure','details','keywords'];$('fields').innerHTML=Object.entries(fields).map(([k,v])=>`<div><label for="${k}">${v}</label><input id="${k}"></div>`).join('');$('prices').innerHTML=Object.entries(prices).map(([k,[v,n]])=>`<div><label for="${k}">${v}</label><input id="${k}" type="number" min="0" value="${n}"></div>`).join('');$('channels').innerHTML=platforms.map((p,i)=>`<label style="display:inline-block;margin-right:15px"><input type="checkbox" value="${p}" ${i<2?'checked':''}> ${p}</label>`).join('');function read(){let d={};keys.forEach(k=>d[k]=k in prices?($(k).value.trim()===""?null:Number($(k).value)):$(k).value.trim());d.platforms=[...$('channels').querySelectorAll(':checked')].map(x=>x.value);return d}function valid(d){if(!d.type||!d.platforms.length)throw Error('Enter item type and select marketplaces.');if(Object.keys(prices).some(k=>d[k]!==null&&(!Number.isFinite(d[k])||d[k]<0)))throw Error('Invalid pricing.');}function estimate(){}Object.keys(prices).forEach(k=>$(k).oninput=estimate);function tab(t){['dashboard','editor','catalog','trending','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});render();syncCamera();if(t==='trending'&&!trendData)loadEbayTrends()}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='editor')reset();tab(b.dataset.tab)});function reset(){editing=null;photos=[];drafts={};links={};states={};$('market').replaceChildren();$('result').classList.add('hidden');keys.forEach(k=>$(k).value=k in prices?prices[k][1]:'');$('condition').value='Pre-owned';$('channels').querySelectorAll('input').forEach((x,i)=>x.checked=i<2);$('files').value='';$('editTitle').textContent='New inventory item';renderPhotos();renderDrafts();estimate()}$('reset').onclick=reset;function captureNote(text){$('captureNotice').textContent=text}
+function renderPhotos(){
+ $('cameraCounter').textContent=capturePhotos.length+' / 8';
+ $('ai').textContent=capturePhotos.length?'Analyze '+capturePhotos.length+' photo'+(capturePhotos.length===1?'':'s'):'Analyze photos';
+ $('ai').disabled=!capturePhotos.length||importing||submitting||!db;
+ $('takePhoto').disabled=capturePhotos.length>=8||importing||submitting;
+ $('capture').disabled=$('files').disabled=capturePhotos.length>=8||importing||submitting;
+ $('photos').innerHTML=capturePhotos.map((p,i)=>`<div class="captureThumb"><img src="${esc(p)}" alt="Photo ${i+1}"><div class="thumbActions"><button data-move="-1" data-index="${i}" aria-label="Move photo ${i+1} earlier" ${i===0?'disabled':''}>←</button><button data-move="1" data-index="${i}" aria-label="Move photo ${i+1} later" ${i===capturePhotos.length-1?'disabled':''}>→</button><button data-remove="${i}" aria-label="Remove photo ${i+1}">×</button></div></div>`).join('');
+ $('photos').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{capturePhotos.splice(+b.dataset.remove,1);captureNote('');renderPhotos()});
+ $('photos').querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{let i=+b.dataset.index,j=i+(+b.dataset.move);if(j>=0&&j<capturePhotos.length){[capturePhotos[i],capturePhotos[j]]=[capturePhotos[j],capturePhotos[i]];renderPhotos()}});
+}
+function wantsCamera(){return !$('editor').classList.contains('hidden')&&!$('scanSection').classList.contains('hidden')&&!document.hidden}
+function stopCamera(){cameraEpoch++;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('liveVideo').srcObject=null;$('cameraPlaceholder').classList.remove('hidden')}
+async function startCamera(){
+ if(cameraPending||cameraStream||!wantsCamera())return;
+ if(!navigator.mediaDevices?.getUserMedia){$('cameraMessage').textContent='Live camera unavailable. Use Native camera or Photo library.';return}
+ cameraPending=true;let stale=false,epoch=++cameraEpoch;$('cameraMessage').textContent='Starting camera…';
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+  if(epoch!==cameraEpoch||!wantsCamera()){stale=true;stream.getTracks().forEach(t=>t.stop());return}
+  cameraStream=stream;const video=$('liveVideo');video.srcObject=stream;await video.play();sizeViewfinder();
+  if(epoch!==cameraEpoch||!wantsCamera()){stale=true;return}
+  $('cameraPlaceholder').classList.add('hidden');
+  stream.getVideoTracks().forEach(t=>t.onended=()=>{if(cameraStream===stream){stopCamera();$('cameraMessage').textContent='Camera stopped. Tap Enable camera to resume.'}})
+ }catch(e){if(epoch===cameraEpoch){stopCamera();$('cameraMessage').textContent='Camera unavailable or permission denied. Enable camera or use Native camera.'}}
+ finally{cameraPending=false;if(stale&&wantsCamera())startCamera()}
+}
+function syncCamera(){if(wantsCamera()){startCamera()}else{stopCamera();$('cameraMessage').textContent='Tap Enable camera to resume'}}
+$('cameraStart').onclick=startCamera;
+document.addEventListener('visibilitychange',syncCamera);window.addEventListener('pagehide',stopCamera);window.addEventListener('pageshow',syncCamera);
+function sizeViewfinder(){let video=$('liveVideo');if(video.videoWidth&&video.videoHeight)video.parentElement.style.setProperty('--camera-ratio',video.videoWidth+' / '+video.videoHeight)}
+$('liveVideo').addEventListener('loadedmetadata',sizeViewfinder);
+$('liveVideo').addEventListener('resize',sizeViewfinder);
+function coverCrop(w,h,targetW,targetH){let sw=w,sh=h;if(targetW>0&&targetH>0){let ar=targetW/targetH;if(w/h>ar)sw=h*ar;else sh=w/ar}return {x:(w-sw)/2,y:(h-sh)/2,w:sw,h:sh}}
+function frameToJPEG(source,w,h,targetW=0,targetH=0){if(!w||!h)throw Error('Camera is not ready');let crop=coverCrop(w,h,targetW,targetH),c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(crop.w,crop.h));c.width=Math.max(1,Math.round(crop.w*scale));c.height=Math.max(1,Math.round(crop.h*scale));c.getContext('2d').drawImage(source,crop.x,crop.y,crop.w,crop.h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+$('takePhoto').onclick=()=>{if(capturePhotos.length>=8||importing||submitting)return;if(!cameraStream||$('liveVideo').readyState<2){$('capture').click();return}try{capturePhotos.push(frameToJPEG($('liveVideo'),$('liveVideo').videoWidth,$('liveVideo').videoHeight,$('liveVideo').clientWidth,$('liveVideo').clientHeight));captureNote(capturePhotos.length===8?'8 photos ready. Analyze or remove a photo.':'Photo captured.');renderPhotos()}catch(e){captureNote(e.message)}};
+async function fileToJPEG(file){
+ if(window.createImageBitmap){try{let b=await createImageBitmap(file);try{return frameToJPEG(b,b.width,b.height)}finally{b.close()}}catch{}}
+ let u=URL.createObjectURL(file);try{let i=new Image();i.src=u;await i.decode();return frameToJPEG(i,i.naturalWidth,i.naturalHeight)}finally{URL.revokeObjectURL(u)}
+}
+$('capture').onchange=$('files').onchange=async e=>{
+ let files=[...e.target.files];e.target.value='';if(importing||submitting||!files.length)return;
+ importing=true;renderPhotos();let excess=false,failed=0;
+ try{for(const f of files){if(capturePhotos.length>=8){excess=true;break}try{capturePhotos.push(await fileToJPEG(f))}catch{failed++}}}
+ finally{importing=false;renderPhotos();captureNote([excess?'Maximum 8 photos; extra photos were not added.':'',failed?failed+' photo(s) could not be read. Try JPEG or the live camera.':''].filter(Boolean).join(' '));syncCamera()}
+};
+function titleMaterial(d){if(!['label','seller'].includes(d.material_basis))return '';let x=String(d.material||'').match(/\b(mohair|cashmere|angora|alpaca|merino|silk|linen|leather|suede|shearling)\b/i);return x&&!String(d.type||'').toLowerCase().includes(x[0].toLowerCase())?x[0]:''}function listingDate(value){
+ let raw=String(value||'').trim().replace(/\s+/g,' ');
+ if(!raw||/centur|millenni|unknown|uncertain date|not dated|undated/i.test(raw))return {title:'',description:'',tag:''};
+ raw=raw.replace(/(\d{4})['’]s\b/gi,'$1s').replace(/^(early|mid|late)\s+(?:to|through)\s+(early|mid|late)\s+(\d{4}s)$/i,'$1 $3–$2 $3');
+ let estimated=/\b(?:estimated|estimate|approx(?:imately)?|circa|likely|possibly|around|probably)\b|^c\.\s*/i.test(raw);
+ raw=raw.replace(/^(?:(?:estimated|estimate|approx(?:imately)?\.?|circa|likely|possibly|around|probably)\s*[:.]?\s+|c\.\s*)+/i,'').replace(/\s*\((?:estimated|approximate|approx\.?|circa)\)\s*$/i,'').replace(/\s+\bto\b\s+|\s*[-–—/]\s*/gi,'–');
+ const part='(?:(early|mid(?:dle)?|late)\\s+)?(\\d{4})(s)?';
+ let m=raw.match(new RegExp('^'+part+'(?:–'+part+')?$','i'));
+ if(!m)return {title:'',description:'',tag:''};
+ const upper=new Date().getFullYear();
+ function valid(prefix,year,decade){let n=Number(year);return n>=1000&&n<=upper&&(!decade||n%10===0)&&(!prefix||!!decade)}
+ if(!valid(m[1],m[2],m[3])||(m[5]&&!valid(m[4],m[5],m[6]))||(m[5]&&Number(m[2])>Number(m[5])))return {title:'',description:'',tag:''};
+ const decadeOf=year=>String(Math.floor(Number(year)/10)*10)+'s';
+ function prefixOf(prefix){return prefix?prefix.toLowerCase().replace('middle','mid'):''}
+ function format(prefix,year){return (prefix?prefixOf(prefix)+' ':'')+decadeOf(year)}
+ let first=format(m[1],m[2]),second=m[5]?format(m[4],m[5]):'';
+ let date=first;
+ if(second&&first!==second){
+  if(decadeOf(m[2])===decadeOf(m[5])){
+   date=m[1]&&m[4]?prefixOf(m[1])+'–'+prefixOf(m[4])+' '+decadeOf(m[2]):decadeOf(m[2]);
+  }else date=first+'–'+second;
+ }
+ let exact=!estimated&&!m[3]&&!m[5];
+ return {title:date,description:(estimated?'Estimated era: ':'Era: ')+date+(exact?' (production year: '+m[2]+')':'')+'.',tag:date};
+}
+function listingCopy(value){
+ let s=String(value||'').trim();
+ // Remove vague century-based dating, not observable design/condition details.
+ s=s.replace(/\b(?:(?:estimated|approximately|circa|likely|possibly|around|probably|from|dating\s+to|dated\s+to|produced\s+in|manufactured\s+in|made\s+in|of)\s+)*(?:the\s+)?(?:(?:early|mid(?:dle)?|late)\s+)?\d{1,2}(?:st|nd|rd|th)[\s-]+century(?:\s+era)?\b/gi,'')
+ .replace(/\b(?:the\s+)?turn[\s-]+of[\s-]+the[\s-]+century\b/gi,'')
+ .replace(/\b(?:Made\s+in\s+){2,}/gi,'Made in ')
+ .replace(/[ \t]{2,}/g,' ').replace(/ +([,.!?;:])/g,'$1').replace(/\.{2,}/g,'.').replace(/([!?])\./g,'$1').replace(/^[\s,.!?;:–—-]+|[\s,;:–—-]+$/g,'');
+ return s;
+}
+function listingOrigin(value){
+ let s=String(value||'').trim().replace(/^(?:(?:country\s+of\s+origin\s*:?|made\s+in\b|manufactured\s+in\b|produced\s+in\b)\s*[:–—-]?\s*)+/i,'').replace(/[.\s]+$/,'');
+ if(!s||s.length>50||/\b(?:made|unknown|uncertain|unconfirmed|estimated|likely|possibly|probably|illegible|not (?:known|shown|visible|stated|specified)|unreadable|n\/a|not sure)\b|[?\n]/i.test(s)||!/^[\p{L}\p{M}][\p{L}\p{M}\s.'’()-]*$/u.test(s))return '';
+ return 'Made in '+s;
+}
+function titleCasePart(value){let s=listingCopy(value);return s.replace(/(^|[\s–-])([a-z][a-z]*)/g,(_m,p,w)=>p+(p===' '&&['and','or','with','of','the','in','for'].includes(w)?w:w[0].toUpperCase()+w.slice(1)))}
+function listingIdentity(d){
+ let parts=[];
+ for(let value of [d.brand,d.type,d.model]){
+  let s=listingCopy(value);if(!s)continue;
+  const norm=x=>x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  if(parts.some(p=>(' '+norm(p)+' ').includes(' '+norm(s)+' ')))continue;
+  // If a subtype already contains the full preceding brand or generic category,
+  // prefer the more specific wording over a repeated phrase.
+  parts=parts.filter(p=>!(' '+norm(s)+' ').includes(' '+norm(p)+' '));
+  parts.push(s);
+ }
+ return parts.join(' ');
+}
+function make(d,p){
+ let max=p==='Etsy'?140:80,date=listingDate(d.era),origin=listingOrigin(d.origin),identity=listingIdentity(d);
+ let first=titleCasePart(identity)||'Item',t=first;
+ if(t.length>max)t=t.slice(0,max).replace(/\s+\S*$/,'')||t.slice(0,max);
+ for(let part of [titleCasePart(titleMaterial(d)),date.title,titleCasePart(d.color),listingCopy(d.size),origin]){
+  if(!part||(' '+t.toLowerCase()+' ').includes(' '+part.toLowerCase()+' '))continue;
+  if(t.length+1+part.length<=max)t+=' '+part;
+ }
+ let color=listingCopy(d.color),material=listingCopy(d.material),size=listingCopy(d.size),condition=listingCopy(d.condition),measure=listingCopy(d.measure),details=listingCopy(d.details);
+ let heading=titleCasePart(identity)||'Item';if(color&&!heading.toLowerCase().includes(color.toLowerCase()))heading+=' in '+color.toLowerCase();
+ let body=[heading.replace(/[.]+$/,'')+'.',date.description,origin?origin+'.':'',material?'Material: '+material:'',size?'Marked size: '+size:'','Condition: '+(condition||'See photos'),measure?'Measurements: '+measure:'',details].filter(Boolean).join('\n\n');
+ if(p==='Depop'){let tags=[...new Set([d.brand,d.type,date.tag,...String(d.keywords||'').split(',')].map(s=>listingCopy(s).toLowerCase().replace(/[^a-z0-9]/g,'')).filter(Boolean))].slice(0,5);if(tags.length)body+='\n\n'+tags.map(s=>'#'+s).join(' ')}
+ return {title:t,body}
+}
+function renderDrafts(){$('drafts').innerHTML=Object.entries(drafts).map(([p,d])=>`<section><h3>${p}</h3><label>Title</label><input data-p="${p}" data-k="title" value="${esc(d.title)}"><label>Description</label><textarea data-p="${p}" data-k="body">${esc(d.body)}</textarea><label>Listing URL</label><input data-link="${p}" value="${esc(links[p]||'')}"><label>Channel status</label><select data-state="${p}">${['Draft','Listed','Sold','Removed'].map(s=>`<option ${s===(states[p]||'Draft')?'selected':''}>${s}</option>`).join('')}</select><div class="actions"><button data-copy="${p}" data-part="title">Copy title</button><button data-copy="${p}" data-part="body">Copy description</button><a href="${urls[platforms.indexOf(p)]}" target="_blank" rel="noopener">Open seller site</a></div>${p==='Etsy'?'<p class="muted">Verify vintage eligibility before listing.</p>':''}</section>`).join('');$('drafts').querySelectorAll('[data-k]').forEach(x=>x.oninput=()=>drafts[x.dataset.p][x.dataset.k]=x.value);$('drafts').querySelectorAll('[data-link]').forEach(x=>x.oninput=()=>links[x.dataset.link]=x.value);$('drafts').querySelectorAll('[data-state]').forEach(x=>x.onchange=()=>states[x.dataset.state]=x.value);$('drafts').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let d=drafts[b.dataset.copy];try{await navigator.clipboard.writeText(d[b.dataset.part]);note(b.dataset.part==='title'?'Title copied':'Description copied')}catch{note('Clipboard unavailable; select and copy the text.')}})}$('generate').onclick=()=>{try{let d=read();valid(d);if(Object.keys(drafts).length&&!confirm('Replace existing listing drafts with regenerated text?'))return;drafts=Object.fromEntries(d.platforms.map(p=>[p,make(d,p)]));renderDrafts();note('Drafts generated. Review before publishing.')}catch(e){note(e.message)}};function tx(mode,fn){return new Promise((resolve,reject)=>{let t=db.transaction('items',mode),r=fn(t.objectStore('items'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}async function load(){items=await tx('readonly',s=>s.getAll());render()}$('save').onclick=async()=>{try{let d=read();valid(d);if(!d.sku)d.sku='1800-'+crypto.randomUUID().slice(0,8).toUpperCase();if(items.some(x=>x.sku===d.sku&&x.id!==editing))throw Error('Duplicate SKU');d.id=editing||crypto.randomUUID();d.photos=photos;d.drafts=drafts;d.links=links;d.states=states;d.updated=new Date().toISOString();await tx('readwrite',s=>s.put(d));editing=d.id;$('sku').value=d.sku;await load();note('Saved to browser inventory.')}catch(e){note(e.message)}};function edit(d){reset();$('result').classList.remove('hidden');editing=d.id;keys.forEach(k=>$(k).value=d[k]??'');photos=d.photos||[];drafts=d.drafts||{};links=d.links||{};states=d.states||{};$('channels').querySelectorAll('input').forEach(x=>x.checked=d.platforms.includes(x.value));$('editTitle').textContent='Edit '+d.sku;renderPhotos();renderDrafts();estimate();tab('editor')}function render(){let sold=items.filter(d=>Object.values(d.states||{}).includes('Sold'));$('stats').innerHTML=[['Baseline monthly revenue','$9,000'],['Saved inventory',items.length],['Remaining initial backlog',Math.max(0,2000-items.length)],['Unsold asking value',money(items.filter(d=>!sold.includes(d)).reduce((a,d)=>a+d.price,0))],['Sold items recorded',sold.length]].map(([k,v])=>`<div class="card"><div class="muted">${k}</div><div class="stat">${v}</div></div>`).join('');$('progress').value=items.length;$('progressText').textContent=items.length+' saved items (assuming from initial backlog)';let q=$('search').value.toLowerCase();$('rows').innerHTML=items.filter(d=>[d.sku,d.brand,d.type].join(' ').toLowerCase().includes(q)).map(d=>`<tr><td>${d.photos?.[0]?`<img src="${esc(d.photos[0])}"> `:''}${esc(d.brand+' '+d.type)} ${heatBadge(d.market||{})} ${valueBadge(d.market||{})}</td><td>${esc(d.sku)}</td><td>${money(d.price)}</td><td>${esc(Object.entries(d.states||{}).map(([p,s])=>p+': '+s).join(', ')||'Draft')}${Object.values(d.states||{}).includes('Sold')&&Object.values(d.states||{}).includes('Listed')?'<br><b>Remove other listings!</b>':''}</td><td><button data-edit="${d.id}">Edit</button> <button class="alt" data-delete="${d.id}">Delete</button></td></tr>`).join('');$('rows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(items.find(d=>d.id===b.dataset.edit)));$('rows').querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(confirm('Delete this inventory record?')){await tx('readwrite',s=>s.delete(b.dataset.delete));await load()}})}$('publish').onclick=()=>{if(!read().price)return note('Enter a listing price first.');if(!Object.keys(drafts).length)return note('Generate drafts first.');note('Direct publishing is not connected. Review each draft and use its seller site link.');$('drafts').scrollIntoView({behavior:'smooth'});};$('search').oninput=render;function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('backup').onclick=()=>download('vintage-backup.json',JSON.stringify(items),'application/json');$('csv').onclick=()=>{let cols=['sku','brand','type','era','size','condition','measure','details','price','location',...platforms.flatMap(p=>[p+' title',p+' description',p+' status',p+' URL'])];let quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';download('vintage-inventory.csv',[cols,...items.map(d=>[...cols.slice(0,10).map(k=>d[k]),...platforms.flatMap(p=>[d.drafts?.[p]?.title,d.drafts?.[p]?.body,d.states?.[p],d.links?.[p]])])].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv')};$('restore').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data)||data.some(d=>!d||typeof d.id!=='string'||typeof d.sku!=='string'||!Array.isArray(d.platforms)))throw Error('Invalid backup');if(!confirm('Merge backup? Matching record IDs will be overwritten.'))return;await new Promise((res,rej)=>{let t=db.transaction('items','readwrite');data.forEach(d=>t.objectStore('items').put(d));t.oncomplete=res;t.onerror=()=>rej(t.error)});await load();note('Backup restored')}catch(e){note(e.message)}};let activeJobs=0,queue=[];const MAX_JOBS=2;
+function scanMode(){ $('scanSection').classList.remove('hidden');$('scanList').classList.remove('hidden');$('detailSection').classList.add('hidden');$('drafts').classList.add('hidden'); syncCamera(); }
+function marketReference(m={}){
+ if(m.match_version!==2)return {price:null,combined_median:null,source:"Reanalyze saved photos for brand-aware pricing",warning:""};
+ const live=m.active||{},app=m.appraisal||{},active=live.median,sold=m.median,ai=app.recommended;
+ const positive=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
+ const usable=(v,n,err)=>positive(v)&&typeof n==='number'&&n>=3&&!err;
+ const activeOK=usable(active,live.count,live.error),soldOK=usable(sold,m.count,m.error);
+ let price=null,combined=null,source='Manual pricing required',warning='';
+ if(activeOK&&soldOK){combined=Math.round((Math.round(active*100)+Math.round(sold*100))/2)/100;price=combined;source='Blended median (50% active + 50% sold)'}
+ else if(activeOK){price=active;source='Active asking-price median (sold evidence insufficient)'}
+ else if(soldOK){price=sold;source='Sold-price median (active evidence insufficient)'}
+ else if(positive(ai)){price=ai;source='AI estimate (insufficient market evidence)'}
+ if(activeOK&&soldOK&&Math.max(active,sold)>=Math.min(active,sold)*1.5)warning='Active and sold medians differ substantially. Review era, rarity, condition and how quickly you want to sell before setting a price.';
+ return {price,combined_median:combined,source,warning};
+}
+// Dollar signs represent reference value in USD, not demand or valuation confidence.
+const VALUE_LEVELS=[
+ {min:300,level:5,label:'High value',range:'$300+'},
+ {min:150,level:4,label:'Premium value',range:'$150–$299.99'},
+ {min:75,level:3,label:'Mid-range value',range:'$75–$149.99'},
+ {min:25,level:2,label:'Affordable value',range:'$25–$74.99'},
+ {min:0,level:1,label:'Budget value',range:'Below $25'}
+];
+function itemValueTier(m={}){
+ const rec=marketReference(m);
+ if(typeof rec.price!=='number'||!Number.isFinite(rec.price)||rec.price<=0)return {level:0,label:'Value unknown',signs:'—',price:null,estimated:false,source:rec.source};
+ const price=Math.round(rec.price*100)/100;
+ const tier=VALUE_LEVELS.find(t=>price>=t.min);
+ return {...tier,signs:'$'.repeat(tier.level),price,estimated:rec.source.startsWith('AI estimate'),source:rec.source};
+}
+function valueBadge(m={}){
+ const t=itemValueTier(m);
+ const label=t.level?t.signs+(t.estimated?' · AI est.':''):'— Value unknown';
+ const title=t.level?t.label+' · '+money(t.price)+' · '+t.source:'No reliable price reference. Reanalyze photos or review manually.';
+ return '<span class="valueBadge '+(t.level?'valueKnown':'valueUnknown')+'" aria-label="'+esc(title)+'" title="'+esc(title)+'">'+esc(label)+'</span>';
+}
+function askingComparison(asking,ref){
+ if(typeof ref!=='number'||!Number.isFinite(ref)||ref<=0||asking===''||asking==null||!Number.isFinite(Number(asking))||Number(asking)<0)return '';
+ const diff=Math.round((Number(asking)/ref-1)*100);
+ if(!Number.isFinite(diff))return '';
+ return diff===0?'Asking price is approximately at the reference.':'Asking price is '+Math.abs(diff).toLocaleString()+'% '+(diff>0?'above':'below')+' the reference.';
+}
+function valueCard(m){
+ $('valueCard')?.remove();
+ const t=itemValueTier(m),card=document.createElement('div');
+ card.id='valueCard';
+ const top=document.createElement('div');top.className='valueCardTop';
+ let label=document.createElement('span');label.textContent='Value rating';
+ let badge=document.createElement('strong');badge.className='valueCardSigns';badge.textContent=t.signs;
+ top.append(label,badge);card.append(top);
+ let info=document.createElement('div');info.className='muted';
+ info.textContent=t.level?t.label+' · '+money(t.price)+(t.estimated?' (AI estimate, not market-validated)':' reference'):'No usable reference; the manual asking price is not treated as market value.';
+ card.append(info);
+ const comparison=document.createElement('p');comparison.id='askingComparison';comparison.className='muted';comparison.setAttribute('aria-live','polite');card.append(comparison);
+ $('prices').append(card);
+ return ()=>{comparison.textContent=askingComparison($('price').value,t.price)};
+}
+
+function tierPrices(anchor){let cents=Math.round(anchor*100);return [60,80,100,125].map(pct=>Math.round(cents*pct/100)/100)}
+function sellThroughCard(m){
+ let prev=$('sellThrough');if(prev)prev.remove();
+ let d=m.sell_through||{},card=document.createElement('div');card.id='sellThrough';let head=document.createElement('span');head.textContent='Keyword sell-through rate';card.append(head);
+ let demand=document.createElement('div');demand.innerHTML=heatBadge(m);card.append(demand);
+ let value=document.createElement('strong');value.className='sellRate';let valid=typeof d.rate==='number'&&Number.isFinite(d.rate)&&d.rate>=0&&d.rate<=100&&Number.isInteger(d.sold)&&Number.isInteger(d.unsold)&&d.sold>=0&&d.unsold>=0&&d.sold+d.unsold>0&&Number.isInteger(d.days)&&d.days>0;
+ value.textContent=valid?d.rate.toFixed(1)+'%':'Not available';card.append(value);
+ if(valid){let track=document.createElement('div');track.className='sellTrack';track.setAttribute('aria-hidden','true');let fill=document.createElement('span');fill.style.width=d.rate+'%';track.append(fill);card.append(track);let counts=document.createElement('div');counts.className='sellCounts';for(let t of [d.sold.toLocaleString()+' sold',d.unsold.toLocaleString()+' ended unsold']){let v=document.createElement('span');v.textContent=t;counts.append(v)}card.append(counts)}
+ let info=document.createElement('div');info.className='muted';info.textContent=valid?d.days+'-day eBay completed-listing rate. Aggregate keyword data, not brand-verified or an individual sale probability.'+(d.small_sample?' Small sample; interpret cautiously.':''):(d.error||'Reanalyze saved photos to retrieve a sell-through rate.');card.append(info);
+ if(d.query){let q=document.createElement('div');q.className='muted';q.textContent='Search: '+d.query;card.append(q)}
+ $('prices').append(card);
+}
+function detailMode(d){stopCamera();$('scanSection').classList.add('hidden');$('scanList').classList.add('hidden');$('detailSection').classList.remove('hidden');$('drafts').classList.remove('hidden');$('detailTitle').textContent=[d.brand,d.type].filter(Boolean).join(' ')||'Item details';$('detailPhotos').innerHTML=(d.photos||[]).map(p=>`<img src="${esc(p)}" alt="Item photo">`).join('');let savedMarket=d.market||{},legacy=savedMarket.match_version!==2,m=legacy?{}:savedMarket,a=m.appraisal||{};$('traits').innerHTML=[['Condition',d.condition],['Rarity',d.rarity||'Not assessed'],['Era',d.era]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v||'Unknown')}</b></div>`).join('');let review=$('reviewBox');review.replaceChildren();for(let [label,value] of [['Design identification',d.style_confidence],['Construction clues',d.style_evidence],['Other possible designs',d.style_alternatives],['Confirmed material',d.material?d.material+' ('+(d.material_basis==='label'?'label read — verify':d.material_basis==='seller'?'seller confirmed':'material supplied')+')':''],['Possible material — unverified',d.material_candidate&&!d.material?d.material_candidate:''],['Material evidence',d.material_evidence],['Visible markings',d.markings],['Dating evidence',d.dating_evidence],['Verify before listing',d.review_notes]]){if(value){let p=document.createElement('p');let b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));review.append(p)}}review.classList.toggle('hidden',!review.childNodes.length);
+ let panel=$('market');panel.replaceChildren();let rec=marketReference(m), live=m.active||{};let basis=document.createElement('p');basis.id='priceBasis';basis.textContent=legacy?'Saved price retained. Reanalyze photos for brand-aware research.':'Suggested from: '+rec.source;$('priceBasis')?.remove();$('priceTiers')?.remove();$('prices').append(basis);
+ let updateValueComparison=valueCard(m);updateValueComparison();
+ let anchor=rec.price;
+ if(typeof anchor==='number'&&Number.isFinite(anchor)&&anchor>0){let tiers=document.createElement('div');tiers.id='priceTiers';let medianBased=rec.source?.includes('median')||(!rec.source&&m.median!=null);
+ let tierChoices=[['Quick sale',.6,medianBased?'60% of median':'60% of AI estimate'],['Competitive',.8,medianBased?'80% of median':'80% of AI estimate'],['Market',1,rec.combined_median!=null?'Blended median':medianBased?'Median':'AI estimate'],['Premium',1.25,medianBased?'125% of median':'125% of AI estimate']];
+ function highlight(){tiers.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String($('price').value!==''&&Number($('price').value)===Number(b.dataset.price))));updateValueComparison()}
+ let values=tierPrices(anchor);for(let [i,[label,mult,sub]] of tierChoices.entries()){let v=values[i];let b=document.createElement('button');b.type='button';b.dataset.price=v;b.innerHTML='<span>'+label+'</span><strong>'+money(v)+'</strong><span>'+sub+'</span>';b.onclick=()=>{$('price').value=v;highlight();note('Price selected — save item to keep it.')};tiers.append(b)}$('prices').append(tiers);$('price').oninput=highlight;highlight()
+ }else $('price').oninput=()=>{estimate();updateValueComparison()};
+ sellThroughCard(m);
+ let tiles=document.createElement('div');tiles.className='marketGrid';let blended=document.createElement('div');blended.className='marketTile blendedTile';let blendHeading=document.createElement('span');blendHeading.textContent='Blended median';let blendValue=document.createElement('strong');blendValue.textContent=rec.combined_median==null?'Not enough data':money(rec.combined_median);let blendDetail=document.createElement('div');blendDetail.className='muted';blendDetail.textContent=rec.combined_median==null?'Requires at least 3 relevant matches from each source. '+rec.source:'Equal weight: 50% active asking prices + 50% historical sold prices. Not a guaranteed sale price.';blended.append(blendHeading,blendValue,blendDetail);if(rec.combined_median!=null){let b=document.createElement('button');b.className='alt';b.textContent='Use blended median';b.onclick=()=>{$('price').value=rec.combined_median;$('price').dispatchEvent(new Event('input'));note('Price updated — save item to keep it.')};blended.append(b)}tiles.append(blended);for(let [label,price,count,desc] of [['Active median',live.median,live.count,'Current fixed-price asks'],['Sold median',m.median,m.count,'Historical sold listings']]){let tile=document.createElement('div');tile.className='marketTile';let heading=document.createElement('span');heading.textContent=label;let val=document.createElement('strong');val.textContent=price==null?'Not available':money(price);let detail=document.createElement('div');detail.className='muted';detail.textContent=(count==null?'':count+' accepted · ')+desc;tile.append(heading,val,detail);tiles.append(tile)}panel.append(tiles);if(legacy){let p=document.createElement('p');p.textContent='Earlier keyword results are hidden because they may include unrelated brands. Your saved listing price is unchanged.';panel.append(p)}else{let p=document.createElement('p');p.textContent=(m.screen?.brand||live.screen?.brand)?'Maker screened: '+(m.screen?.brand||live.screen?.brand)+'. Matched using listing evidence, not independently authenticated.':'Maker unknown — similar-item evidence only; review manually.';panel.append(p)}if(rec.warning){let p=document.createElement('p');p.textContent=rec.warning;panel.append(p)}
+ let summary=document.createElement('p');summary.textContent=a.recommended!=null?'AI estimate: '+money(a.low)+' – '+money(a.high)+' · '+a.confidence+' confidence':m.error||'Review pricing manually';panel.append(summary);for(let [label,value] of [['Patina / aging',d.patina],['Structural integrity',d.integrity],['Condition impact',a.condition_impact],['Condition reasoning',a.condition_reason]]){if(value){let p=document.createElement('p');p.textContent=label+': '+value;panel.append(p)}}if(a.rationale){let p=document.createElement('p');p.textContent=a.rationale;panel.append(p)}function group(title){let el=document.createElement('details'),s=document.createElement('summary');s.textContent=title;el.append(s);panel.append(el);return el}function screeningNote(el,source){let sc=source.screen;if(!sc)return;let p=document.createElement('p');p.className='muted';p.textContent=sc.status==='complete'?sc.accepted+' accepted / '+sc.screened+' screened · '+sc.excluded+' excluded (brand, relevance, price or duplicate checks).':'Comparable verification unavailable; no unchecked results used.';el.append(p)}let active=group('Active asking prices ('+(live.count||0)+')');let ai=document.createElement('p');ai.textContent=live.error||'Current eBay US fixed-price sample, excluding shipping and auction bids. Asking prices are not sale prices.';active.append(ai);screeningNote(active,live);if(live.query){let q=document.createElement('p');q.className='muted';q.textContent='Search: '+live.query;active.append(q)}if(live.checked_at){let t=document.createElement('p');t.className='muted';t.textContent='Checked: '+new Date(live.checked_at).toLocaleString();active.append(t)}
+ function compRow(parent,i){let e=document.createElement('p');let a=document.createElement('a');a.textContent=[i.title,i.price!=null?money(i.price):'',i.date,i.condition].filter(Boolean).join(' · ');if(/^https:\/\/www\.ebay\.com\//.test(i.url||'')){a.href=i.url;a.target='_blank';a.rel='noopener noreferrer'}e.append(a);parent.append(e)}for(let i of live.items||[])compRow(active,i);
+ let sales=group('Comparable sales ('+(m.count||0)+')');let info=document.createElement('p');info.textContent=m.market_error||m.error||m.source||'No saved market evidence';sales.append(info);screeningNote(sales,m);if(m.query){let q=document.createElement('p');q.className='muted';q.textContent='Search: '+m.query;sales.append(q)}for(let i of m.items||[])compRow(sales,i);let refs=group('Historical research');let rr=d.research||{};let msg=document.createElement('p');msg.textContent='Candidate references, not confirmed matches. '+Object.entries(rr.status||{}).map(([k,v])=>k+': '+v).join(' | ');refs.append(msg);for(let r of rr.records||[]){let a=document.createElement('a');a.textContent=[r.source,r.title,r.date].filter(Boolean).join(' · ');if(/^https:\/\//.test(r.url||'')){a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'}let p=document.createElement('p');p.append(a);refs.append(p)}window.scrollTo(0,0)}
+const oldEdit=edit;edit=function(d){oldEdit(d);detailMode(d)};const oldReset=reset;reset=function(){oldReset();scanMode()};$('backScan').onclick=async()=>{await $('save').onclick();reset();tab('editor')};
+const oldRender=render;render=function(){oldRender();$('scanCount').textContent='('+items.length+')';$('scanRows').innerHTML=[...items].sort((a,b)=>String(b.updated).localeCompare(String(a.updated))).map(d=>`<div class="scanCard"><div class="scanTop">${d.photos?.[0]?`<img src="${esc(d.photos[0])}" alt="Scan">`:''}<div><span class="scanState ${!d.job||d.job==='ready'?'ready':''}">${esc(d.job==='running'?'Analyzing…':d.job==='queued'?'Queued':d.job==='failed'?'Needs retry':'✓ Ready')}</span><strong>${esc([d.brand,d.type].filter(Boolean).join(' ')||'New scan')}</strong>${!d.job||d.job==='ready'?heatBadge(d.market||{})+' '+valueBadge(d.market||{}):''}<span class="muted">${esc(d.error||new Date(d.updated||Date.now()).toLocaleDateString())}</span></div></div><div class="actions"><button data-view="${esc(d.id)}" ${['queued','running'].includes(d.job)?'disabled':''}>${d.job==='failed'?'Retry': ['queued','running'].includes(d.job)?'Processing…':'View →'}</button><button class="alt" data-remove-scan="${esc(d.id)}" ${['queued','running'].includes(d.job)?'disabled':''}>Delete</button></div></div>`).join('');$('scanRows').querySelectorAll('[data-view]').forEach(b=>b.onclick=async()=>{let d=items.find(x=>x.id===b.dataset.view);if(d.job==='failed'){d.job='queued';d.error='';await tx('readwrite',s=>s.put(d));queue.push(d);await load();pump()}else edit(d)});$('scanRows').querySelectorAll('[data-remove-scan]').forEach(b=>b.onclick=async()=>{if(confirm('Delete this scan?')){await tx('readwrite',s=>s.delete(b.dataset.removeScan));await load()}})};
+async function runJob(d){try{d.job='running';await tx('readwrite',s=>s.put(d));await load();let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({photos:d.photos.slice(0,8),item:{research_hint:d.researchHint||"",brand_override:d.brandOverride||"",type_override:d.typeOverride||"",model_override:d.modelOverride||"",material_override:d.materialOverride||"",learned_styles:selectLearning(d.brandOverride||'',d.researchHint||'')}})});let data=await r.json();if(!r.ok)throw Error(data.error||'Analysis unavailable');for(let k of ['brand','type','model','era','size','color','material','origin','condition','details','keywords','rarity','patina','integrity','markings','dating_evidence','review_notes','market_query','item_class','style_evidence','style_confidence','style_alternatives','style_rule','material_candidate','material_label','material_basis','material_evidence'])d[k]=typeof data[k]==='string'?data[k]:'';d.design_features=data.design_features||{};d.type=d.type||'Unidentified item';d.market=data.market||{};d.research=data.research||{};d.price=marketReference(d.market).price;if(!Object.keys(d.drafts||{}).length)d.drafts=Object.fromEntries(d.platforms.map(p=>[p,make(d,p)]));else if(d.refreshTitles){for(const p of Object.keys(d.drafts))d.drafts[p]={...d.drafts[p],title:make(d,p).title}}d.refreshTitles=false;d.job='ready';d.error=''}catch(e){d.job='failed';d.error=e.message}finally{try{await tx('readwrite',s=>s.put(d));await load()}finally{activeJobs--;pump()}}}function pump(){while(activeJobs<MAX_JOBS&&queue.length){activeJobs++;runJob(queue.shift())}}
+$('ai').onclick=async()=>{if(!capturePhotos.length||importing||submitting)return;submitting=true;renderPhotos();try{let d=read();d.researchHint=$("researchHint").value.trim();d.brandOverride=$("captureBrand").value.trim();d.created=new Date().toISOString();d.id=crypto.randomUUID();d.sku='1800-'+d.id.slice(0,8).toUpperCase();d.photos=capturePhotos.slice();d.platforms=['eBay','Depop'];d.job='queued';d.updated=new Date().toISOString();d.drafts={};d.links={};d.states={};await tx('readwrite',s=>s.put(d));queue.push(d);capturePhotos=[];$('researchHint').value='';$('captureBrand').value='';captureNote('Scan saved. Photograph the next item while it processes.');reset();await load();pump()}catch(e){note(e.message)}finally{submitting=false;renderPhotos()}};
+const oldSave=$('save').onclick;$('save').onclick=async()=>{let previous=items.find(d=>d.id===editing);if(!previous)return oldSave();try{let d={...previous,...read(),photos,drafts,links,states,updated:new Date().toISOString()};valid(d);await tx('readwrite',s=>s.put(d));await load();note('Changes saved.')}catch(e){note(e.message)}};
+const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let goals={daily:35,days:5};try{goals={...goals,...JSON.parse(localStorage.getItem('vintage-goals')||'{}')}}catch{};
+$('dailyGoal').value=goals.daily;$('workDays').value=goals.days;$('salePlatform').innerHTML=platforms.map(p=>`<option>${p}</option>`).join('');
+const net=s=>Math.round(((Number(s.gross)||0)-(Number(s.fees)||0)-(Number(s.shipping)||0)-(Number(s.refunds)||0))*100)/100;
+function saleItemName(d){return [d.brand,d.type,d.model].filter(Boolean).join(' ')||'Inventory item'}
+function loadSaleForm(){
+ let d=items.find(x=>x.id===$('saleItem').value);
+ $('saleForm').classList.toggle('hidden',!d);
+ let s=d?.sale||{},marked=Object.entries(d?.states||{}).find(([,state])=>state==='Sold')?.[0];
+ $('salePlatform').value=s.platform||marked||platforms[0];$('saleDate').value=s.date||localDay();
+ for(let k of ['Gross','Fees','Shipping','Refunds'])$('sale'+k).value=s[k.toLowerCase()]??(k==='Gross'?'':0);
+ $('removeSale').classList.toggle('hidden',!d?.sale);
+}
+$('saleItem').onchange=loadSaleForm;
+function renderSalesSection(filtered){
+ let select=$('saleItem'),previous=select.value;
+ let available=items.filter(d=>!['queued','running'].includes(d.job)).slice().sort((a,b)=>String(b.updated||b.created||'').localeCompare(String(a.updated||a.created||'')));
+ select.replaceChildren(new Option('Choose an item',''));
+ for(let d of available)select.append(new Option(saleItemName(d)+' · '+(d.sku||'')+(d.sale?' (sale recorded)':''),d.id));
+ select.value=available.some(d=>d.id===previous)?previous:'';
+ if(select.value!==previous||!select.value)loadSaleForm();
+ let h=$('saleHistory');h.replaceChildren();
+ let pending=items.filter(d=>!d.sale&&Object.values(d.states||{}).includes('Sold')).length;
+ if(pending){let p=document.createElement('p');p.className='muted';p.textContent=pending+' marked sold without proceeds recorded. Not included in earnings.';h.append(p)}
+ if(!filtered.length){let p=document.createElement('p');p.className='muted';p.textContent='No recorded sales in this period.';h.append(p)}
+ for(let d of filtered.slice().sort((a,b)=>b.sale.date.localeCompare(a.sale.date))){
+  let row=document.createElement('div');row.className='saleRow';let desc=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('div');title.textContent=saleItemName(d);sub.className='muted';sub.textContent=d.sale.platform+' · '+d.sale.date+' · Net '+money(net(d.sale));desc.append(title,sub);let button=document.createElement('button');button.className='alt';button.textContent='Edit';button.onclick=()=>{$('salePanel').open=true;select.value=d.id;loadSaleForm();$('salePanel').scrollIntoView({behavior:'smooth',block:'nearest'})};row.append(desc,button);h.append(row)
+ }
+}
+
+function stats52(){let now=new Date(),today=localDay(now),start=new Date(now);let period=$('period').value;if(period==='week')start.setDate(start.getDate()-(start.getDay()+6)%7);if(period==='month')start.setDate(1);if(period==='year')start=new Date(now.getFullYear(),0,1);let soldRecords=items.filter(d=>d.sale&&d.sale.date<=today&&(period==='all'||d.sale.date>=localDay(start)));let sales=soldRecords.map(d=>d.sale);renderSalesSection(soldRecords);let sum=k=>sales.reduce((a,s)=>a+(Number(s[k])||0),0);let sold=d=>d.sale||Object.values(d.states||{}).includes('Sold');let potential=items.filter(d=>!sold(d)).reduce((a,d)=>a+(Number(d.price)||0),0);$('stats').innerHTML=[['Net earnings',money(sales.reduce((a,s)=>a+net(s),0))],['Gross sales',money(sum('gross'))],['Potential revenue',money(potential)],['Saved inventory',items.length],['Items sold (recorded)',sales.length],['Fees',money(sum('fees'))],['Shipping',money(sum('shipping'))],['Refunds',money(sum('refunds'))]].map(([k,v])=>`<div class="card"><div class="muted">${k}</div><div class="stat">${v}</div></div>`).join('');$('platformStats').innerHTML=platforms.map(p=>`<p>${p} <strong style="float:right">${money(sales.filter(s=>s.platform===p).reduce((a,s)=>a+net(s),0))}</strong></p>`).join('');let count=items.filter(d=>d.created&&localDay(new Date(d.created))===today).length;$('progress').max=goals.daily;$('progress').value=count;$('progressText').textContent=`${count} new scans today / ${goals.daily} target (not published listings)`;$('weeklyGoal').textContent=`${goals.daily*goals.days} items per week`;}
+const render52=render;render=function(){render52();stats52()};$('period').onchange=stats52;$('saveGoals').onclick=()=>{let daily=Number($('dailyGoal').value),days=Number($('workDays').value);if(!Number.isInteger(daily)||daily<1||daily>10000||!Number.isInteger(days)||days<1||days>7)return note('Enter valid goals');goals={daily,days};localStorage.setItem('vintage-goals',JSON.stringify(goals));stats52();note('Goals saved')};
+const reset52=reset;reset=function(){reset52();$('priceBasis')?.remove();$('priceTiers')?.remove();$('sellThrough')?.remove();$('valueCard')?.remove()};const edit52=edit;edit=function(d){edit52(d);$('refineHint').value=d.researchHint||'';$('brandOverride').value=d.brandOverride||'';$('teachBrand').value=d.brandOverride||d.brand||'';$('teachType').value=d.typeOverride||'';$('teachType').placeholder=d.type||'Verified garment design';$('teachModel').value=d.modelOverride||'';$('teachModel').placeholder=d.model||'Only when verified';$('teachMaterial').value=d.materialOverride||'';$('teachMaterial').placeholder=d.material||'Only if label or seller verified';$('teachClues').value='';$('teachStatus').textContent='';$('teachPanel').open=false};
+$('recordSale').onclick=async()=>{try{
+ let d=items.find(x=>x.id===$('saleItem').value);if(!d||['running','queued'].includes(d.job))throw Error('Choose a completed item first');
+ let sale={platform:$('salePlatform').value,date:$('saleDate').value};
+ for(let k of ['Gross','Fees','Shipping','Refunds']){let v=$('sale'+k).value;if(v===''||!Number.isFinite(Number(v))||Number(v)<0)throw Error('Enter valid sale amounts');sale[k.toLowerCase()]=Number(v)}
+ if(!sale.date||sale.date>localDay()||sale.refunds>sale.gross||!platforms.includes(sale.platform))throw Error('Check marketplace, date and refund amount');
+ let st={...d.states};if(d.sale&&st[d.sale.platform]==='Sold'&&d.sale.platform!==sale.platform)st[d.sale.platform]='Draft';st[sale.platform]='Sold';
+ await tx('readwrite',s=>s.put({...d,sale,states:st}));if(editing===d.id)states=st;
+ await load();loadSaleForm();$('salePanel').open=false;note('Sale recorded in Stats. Remove any other marketplace listings manually.')
+ }catch(e){note(e.message)}};
+$('removeSale').onclick=async()=>{let d=items.find(x=>x.id===$('saleItem').value);if(!d?.sale||!confirm('Remove this sale record?'))return;let st={...d.states};if(st[d.sale.platform]==='Sold')delete st[d.sale.platform];let copy={...d,states:st};delete copy.sale;try{await tx('readwrite',s=>s.put(copy));if(editing===d.id)states=st;await load();loadSaleForm();note('Sale record removed.')}catch(e){note(e.message)}};
+$('reanalyze').onclick=async()=>{let d=items.find(x=>x.id===editing);if(!d?.photos?.length||['queued','running'].includes(d.job))return note('Open a completed scan with photos');if(!confirm('Reanalyze saved photos? Identification and suggested price may change. Existing drafts are retained.'))return;d={...d,researchHint:$('refineHint').value.trim(),brandOverride:$('brandOverride').value.trim(),job:'queued',error:''};await tx('readwrite',s=>s.put(d));queue.push(d);reset();await load();pump()};
+// Item demand is deliberately separate from valuation and collector rarity.
+const HEAT_LEVELS=[
+ {min:70,icon:'🔥',label:'High demand',color:'hot',description:'Quick-sale candidate'},
+ {min:45,icon:'⚡',label:'Steady demand',color:'steady',description:'Regular buyer activity'},
+ {min:25,icon:'🐢',label:'Slower demand',color:'slow',description:'May require patience'},
+ {min:0,icon:'❄️',label:'Low demand',color:'cold',description:'Consider a longer selling horizon'}
+];
+function itemHeat(m={},now=Date.now()){
+ const d=m.sell_through||{},checked=Date.parse(d.checked_at),sources=[m,m.active||{}];
+ if(m.match_version!==2||d.error||!Number.isFinite(checked)||checked>now+60000||now-checked>30*86400000||
+   !Number.isInteger(d.sold)||!Number.isInteger(d.unsold)||d.sold<0||d.unsold<0||d.sold+d.unsold<20||
+   !Number.isInteger(d.days)||d.days<1||d.days>90||
+   sources.some(s=>s.error||s.count<3||!Number.isInteger(s.count)||s.screen?.status!=='complete'||s.screen?.excluded!==0))
+  return {icon:'—',label:'Demand unknown',color:'unknown',description:'Insufficient or stale evidence'};
+ const rate=d.sold/(d.sold+d.unsold)*100;
+ return {...HEAT_LEVELS.find(h=>rate>=h.min),rate};
+}
+function heatBadge(m){
+ const h=itemHeat(m);
+ return '<span class="heatBadge '+h.color+'" title="'+esc(h.description)+'">'+h.icon+' '+esc(h.label)+'</span>';
+}
+let trendData=null,trendLoading=false,watchLoading=false,watchData=[];
+function trendLine(name,detail,value,extra=''){
+ return '<div class="trendRow"><div class="trendName"><strong>'+esc(name)+'</strong><div class="muted">'+esc(detail)+'</div>'+extra+'</div><strong class="trendValue">'+esc(value)+'</strong></div>';
+}
+function renderEbayTrends(){
+ if(!trendData)return;
+ const q=$('trendFilter').value.trim().toLowerCase();
+ let rows=(trendData.categories||[]).filter(r=>(r.name+' '+r.theme).toLowerCase().includes(q));
+ $('trendRows').innerHTML=rows.slice(0,50).map(r=>trendLine(r.name,r.theme,r.multiplier==null?'—':r.multiplier.toFixed(1).replace(/\.0$/,'')+'×')).join('')||'<p class="muted">No matching categories.</p>';
+ $('trendStatus').textContent=trendData.error||rows.length+' categories · '+(trendData.checked_at?'Checked '+new Date(trendData.checked_at).toLocaleString():'')+(rows.length>50?' · Showing first 50':'');
+}
+async function loadEbayTrends(){
+ if(trendLoading)return;
+ trendLoading=true;$('refreshTrends').disabled=true;$('trendStatus').textContent='Checking eBay trends…';
+ try{
+  const res=await fetch('/api/trending');const d=await res.json();if(!res.ok)throw Error(d.error||'Unable to fetch trends');
+  trendData=d;renderEbayTrends();
+ }catch(e){$('trendStatus').textContent=e.message||'Unable to fetch trends';}
+ finally{trendLoading=false;$('refreshTrends').disabled=false}
+}
+$('refreshTrends').onclick=loadEbayTrends;$('trendFilter').oninput=renderEbayTrends;
+function renderWatch(){
+ const sorted=[...watchData].sort((a,b)=>(b.units_sold??-1)-(a.units_sold??-1));
+ $('watchRows').innerHTML=sorted.map(x=>trendLine(x.query,x.error||((x.rate==null?'Sell-through unavailable':x.rate.toFixed(1)+'% completed-listing sell-through · '+x.sell_through_days+' days')+(x.checked_at?' · '+new Date(x.checked_at).toLocaleDateString():'')),x.error||x.units_sold==null?'—':x.units_sold.toLocaleString()+' sold')).join('');
+}
+$('refreshWatch').onclick=async()=>{
+ if(watchLoading)return;
+ const queries=[...new Map($('watchQueries').value.split(/\n/).map(q=>q.trim()).filter(q=>q).map(q=>[q.toLowerCase(),q])).values()];
+ if(!queries.length||queries.length>5||queries.some(q=>q.length<2||q.length>120)){ $('watchStatus').textContent='Enter 1–5 searches, each 2–120 characters.';return }
+ watchLoading=true;watchData=[];renderWatch();$('refreshWatch').disabled=true;
+ try{localStorage.setItem('vintage-watchlist-v1',queries.join('\n'))}catch(e){}
+ try{
+  for(const [i,q] of queries.entries()){
+   $('watchStatus').textContent='Researching '+(i+1)+' of '+queries.length+'…';
+   try{let r=await fetch('/api/trend-sales?q='+encodeURIComponent(q));let d=await r.json();if(!r.ok)throw Error(d.error||'Research unavailable');watchData.push({...d,query:q})}
+   catch(e){watchData.push({query:q,error:e.message||'Research unavailable'})}
+   renderWatch()
+  }
+  $('watchStatus').textContent='30-day keyword results · ranked by units sold';
+ }finally{watchLoading=false;$('refreshWatch').disabled=false}
+};
+try{let saved=localStorage.getItem('vintage-watchlist-v1');if(saved)$('watchQueries').value=saved}catch(e){}
+const depopReport=[['Peter Millar',680],['2010–2012 style',390],['Wired headphones',361],['Coach',337],['Capris',299],['Henley tops',224],['Ballet flats',186],['Fringe',144],['Brooches',124],['Pillbox hats',113],['Satchels',98]];
+$('depopTrendRows').innerHTML=depopReport.map(([name,growth])=>trendLine(name,'Reported search growth','+'+growth+'%')).join('');
+$('valueLegend').innerHTML=VALUE_LEVELS.map(t=>trendLine('$'.repeat(t.level),t.label,t.range)).join('')+trendLine('—','No usable reference','');
+$('heatLegend').innerHTML=HEAT_LEVELS.map((h,i)=>trendLine(h.icon+' '+h.label,h.description,i===0?'70%+':h.min+'–<'+HEAT_LEVELS[i-1].min+'%')).join('')+trendLine('— Demand unknown','Not enough reliable or recent evidence','');
+
+// User-confirmed correction memory is local to the device, independently backed up.
+const LEARNING_KEY='vintage-clothing-knowledge-v1';
+function cleanLearn(s,max){return typeof s==='string'?s.trim().replace(/\s+/g,' ').slice(0,max):''}
+function cleanExample(e){
+ if(!e||typeof e!=='object')return null;
+ let x={brand:cleanLearn(e.brand,120),type:cleanLearn(e.type,120),model:cleanLearn(e.model,120),material:cleanLearn(e.material,180),clues:cleanLearn(e.clues,400)};
+ if(!x.clues||!(x.type||x.material))return null;
+ return x;
+}
+function exampleKey(e){return [e.brand,e.type,e.model,e.material,e.clues].join('|').toLowerCase()}
+function readLearning(){try{const raw=JSON.parse(localStorage.getItem(LEARNING_KEY)||'[]');return Array.isArray(raw)?raw.map(cleanExample).filter(Boolean).slice(0,100):[]}catch{return []}}
+function writeLearning(rows){localStorage.setItem(LEARNING_KEY,JSON.stringify(rows.slice(0,100)))}
+function addLearning(example){
+ const rows=readLearning().filter(e=>exampleKey(e)!==exampleKey(example));
+ writeLearning([example,...rows]);renderLearning();
+}
+function selectLearning(brand='',hint=''){
+ const rows=readLearning(),query=(brand+' '+hint).toLowerCase();
+ if(query.trim())rows.sort((a,b)=>Number(!!b.brand&&query.includes(b.brand.toLowerCase()))-Number(!!a.brand&&query.includes(a.brand.toLowerCase())));
+ return rows.slice(0,24)
+}
+function renderLearning(){
+ let rows=readLearning();
+ $('knowledgeStatus').textContent=rows.length+' saved examples · up to 24 relevant/recent examples supplied per scan.';
+ $('learnedRows').innerHTML=rows.map((e,i)=>'<div class="knowledgeRow"><div><strong>'+esc([e.brand,e.type,e.model].filter(Boolean).join(' ')||'Material example')+'</strong><div class="muted">'+esc([e.material,e.clues].filter(Boolean).join(' · '))+'</div></div><button class="alt" type="button" data-forget="'+i+'">Forget</button></div>').join('')||'<p class="muted">No examples yet. Teach the app from any completed scan.</p>';
+ $('learnedRows').querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>{let all=readLearning();let i=Number(b.dataset.forget);if(!all[i]||!confirm('Forget this saved learning example? The item itself will not be removed.'))return;try{all.splice(i,1);writeLearning(all);renderLearning()}catch(e){note('Could not update learning memory')}})
+}
+$('exportKnowledge').onclick=()=>download('vintage-clothing-knowledge.json',JSON.stringify(readLearning(),null,2),'application/json');
+$('importKnowledge').onchange=async e=>{
+ try{
+  let file=e.target.files[0];if(!file||file.size>250000)throw Error('Select a valid learning backup under 250 KB');
+  let rows=JSON.parse(await file.text());if(!Array.isArray(rows)||rows.length>100)throw Error('Invalid learning backup');
+  let cleaned=rows.map(cleanExample);if(cleaned.some(x=>!x))throw Error('Invalid learning example');
+  if(!confirm('Merge '+cleaned.length+' examples with your saved learning memory?'))return;
+  let all=[...cleaned,...readLearning()];let unique=[...new Map(all.map(x=>[exampleKey(x),x])).values()];writeLearning(unique);renderLearning();note('Learning examples imported.')
+ }catch(err){note(err.message)}finally{e.target.value=''}
+};
+$('loadKnowledge').onclick=async()=>{
+ const button=$('loadKnowledge');button.disabled=true;
+ try{
+  let r=await fetch('/api/knowledge'),d=await r.json();if(!r.ok)throw Error('Knowledge guide unavailable');
+  let guide=$('knowledgeGuide');guide.replaceChildren();
+  for(let [heading,entries] of [['Garment designs',d.styles||[]],['Materials & fabrics',d.materials||[]]]){
+   let group=document.createElement('details'),title=document.createElement('summary');title.textContent=heading;group.append(title);
+   for(let row of entries){if(!Array.isArray(row))continue;let p=document.createElement('p'),b=document.createElement('strong');b.textContent=(row.length===3?row[0]+' · '+row[1]:row[0])+': ';p.append(b,document.createTextNode(row[row.length-1]||''));group.append(p)}
+   guide.append(group)
+  }
+  let refs=document.createElement('p');refs.className='muted';refs.textContent='Reference sources: ';
+  for(let source of d.sources||[]){if(typeof source.url!=='string'||!source.url.startsWith('https://'))continue;let a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=source.label||'Source';refs.append(a,document.createTextNode(' · '))}
+  guide.append(refs);
+ }catch(e){$('knowledgeGuide').textContent=e.message}finally{button.disabled=false}
+};
+$('teachItem').onclick=async()=>{
+ let d=items.find(x=>x.id===editing);
+ if(!d?.photos?.length||['queued','running'].includes(d.job))return note('Open a completed scan with photos');
+ const example={brand:$('teachBrand').value.trim(),type:$('teachType').value.trim(),model:$('teachModel').value.trim(),material:$('teachMaterial').value.trim(),clues:$('teachClues').value.trim()};
+ if(!example.type&&!example.model&&!example.material&&!example.brand){$('teachStatus').textContent='Enter at least one verified correction.';return}
+ const remember=$('rememberStyle').checked,refresh=$('teachTitles').checked;
+ const learned=cleanExample({...example,type:example.type||d.type||''});
+ if(remember&&!learned){$('teachStatus').textContent='Add the verified clues, or uncheck Remember this example.';return}
+ if(!confirm('Apply the correction and reanalyze saved photos? Suggested price may change. '+(refresh?'Existing marketplace draft titles will be regenerated; descriptions are kept.':'Existing marketplace drafts are kept.')) )return;
+ try{
+  if(remember)addLearning(learned);
+  d={...d,...read(),photos:d.photos,drafts,links,states,brandOverride:example.brand,typeOverride:example.type,modelOverride:example.model,materialOverride:example.material,researchHint:$('refineHint').value.trim(),refreshTitles:refresh,job:'queued',error:''};
+  await tx('readwrite',s=>s.put(d));queue.push(d);reset();await load();pump();note(remember?'Correction saved to learning memory. Reanalyzing item.':'Correction queued for analysis.');
+ }catch(e){$('teachStatus').textContent=e.message||'Unable to save correction'}
+};
+renderLearning();
+
+let req=indexedDB.open('vintage-inventory-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('items',{keyPath:'id'});req.onsuccess=async()=>{db=req.result;await load();for(let d of items.filter(x=>['running','queued'].includes(x.job))){d.job='failed';d.error='Interrupted scan — retry';await tx('readwrite',s=>s.put(d))}await load();reset();tab('editor')};req.onerror=()=>note('Browser storage unavailable.');fetch('/api/status').then(r=>r.json()).then(d=>$('serverStatus').textContent='Version '+(d.version||'5.2')+' · '+(d.ai?'AI configured':'AI key missing')+' · '+(d.market?'Sold research configured':'Sold research unavailable')+' · '+(d.active_market?'Active research configured':'Active research unavailable')).catch(()=>$('serverStatus').textContent='Local server not connected.');
+</script></html>
